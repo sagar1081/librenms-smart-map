@@ -1,0 +1,37 @@
+{
+    "name": "sagar1081/librenms-smart-map",
+    "description": "Smart Map for LibreNMS: network topology map with live link status, traffic, capacity, LAG members, optical levels, faults panel and NOC wallboard",
+    "keywords": [
+        "librenms",
+        "plugin",
+        "network map",
+        "topology",
+        "noc",
+        "weathermap"
+    ],
+    "type": "package",
+    "license": "GPL-3.0-or-later",
+    "authors": [
+        {
+            "name": "Sagar Penti"
+        }
+    ],
+    "autoload": {
+        "psr-4": {
+            "LibrenmsSmartMap\\": "src/"
+        }
+    },
+    "require": {
+        "php": "^8.2",
+        "librenms/plugin-interfaces": "^1.0"
+    },
+    "extra": {
+        "laravel": {
+            "providers": [
+                "LibrenmsSmartMap\\SmartMapProvider"
+            ]
+        }
+    },
+    "minimum-stability": "dev",
+    "prefer-stable": true
+}
