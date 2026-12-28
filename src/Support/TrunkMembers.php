@@ -82,10 +82,10 @@ class TrunkMembers
         foreach ($want as $dev => $byIdx) {
             $ports = DB::table('ports')->where('device_id', $dev)->where('deleted', 0)->whereIn('ifIndex', array_keys($byIdx))
                 ->where('ifName', 'not like', 'Eth-Trunk%')
-                ->get(['port_id', 'ifIndex', 'ifName', 'ifSpeed', 'ifAdminStatus', 'ifOperStatus']);
+                ->get(['port_id', 'ifIndex', 'ifName', 'ifSpeed', 'ifAdminStatus', 'ifOperStatus', 'ifInErrors_rate', 'ifOutErrors_rate']);
             foreach ($ports as $p) {
                 foreach ($byIdx[$p->ifIndex] ?? [] as $trunkId) {
-                    $rows->push((object) ['trunk_id' => $trunkId, 'port_id' => $p->port_id, 'ifName' => $p->ifName, 'ifSpeed' => $p->ifSpeed, 'ifAdminStatus' => $p->ifAdminStatus, 'ifOperStatus' => $p->ifOperStatus]);
+                    $rows->push((object) ['trunk_id' => $trunkId, 'port_id' => $p->port_id, 'ifName' => $p->ifName, 'ifSpeed' => $p->ifSpeed, 'ifAdminStatus' => $p->ifAdminStatus, 'ifOperStatus' => $p->ifOperStatus, 'ifInErrors_rate' => $p->ifInErrors_rate, 'ifOutErrors_rate' => $p->ifOutErrors_rate]);
                 }
             }
         }

@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.0.1 - 2026-12-27
+
+- Optical tab: a link port that is not a LAG now shows its own RX/TX optical levels (previously only LAG member ports were listed).
+- Interface errors on the map: a link port (or LAG member) with input/output errors turns the link Warning (any errors) or Critical (10/s or more), shows an `ERR n/s` badge at that port end, a Faults panel entry and errors per port in the link Overview tab. Uses `ifInErrors_rate` / `ifOutErrors_rate` from the ports table.
+
 ## 1.0.0 - 2026-12-26
 
 First public release as a LibreNMS composer plugin (`lnms plugin:add sagar1081/librenms-smart-map`).

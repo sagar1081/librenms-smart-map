@@ -13,6 +13,7 @@ It reads only from the LibreNMS database. It adds no tables and no migrations, a
 - **Live link state:** Normal, Degraded, Down, Critical or Stale. Each link shows its Rx/Tx rate and utilisation against the capacity you set.
 - **LAG awareness.** The map shows how many members are up and the capacity they leave (for example "60G / UP 50G"), and a failed member shows up as a fault. Members come from `ports_stack` for Port-channel, ae, bond, Bridge-Aggregation, Eth-Trunk, Trk and any `ieee8023adLag` interface. Some Huawei VRP switches do not answer IF-MIB ifStackTable, so for those Smart Map reads HUAWEI-IF-EXT-MIB itself (read-only SNMP, see below).
 - **Optical levels.** DOM Rx/Tx power from LibreNMS sensors appears on the link card.
+- **Interface errors.** Input/output errors on a link port or LAG member turn the link yellow (any errors) or red (10/s or more), with an `ERR n/s` badge at that port end and an entry in the faults panel.
 - **Faults panel.** Down links, degraded LAGs, down devices and LibreNMS alerts on mapped devices or ports.
 - **NOC wallboard.** Fullscreen or kiosk mode, rotation through several maps, and light or dark theme.
 - **Device card.** Click a device to open its LibreNMS device page.

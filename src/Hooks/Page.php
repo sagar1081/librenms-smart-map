@@ -63,7 +63,7 @@ class Page extends PageHook
         $devices = DB::table('devices')
             ->select('device_id', 'hostname', 'sysName', 'status', 'status_reason', 'last_polled', 'type', 'os', 'hardware', DB::raw('INET6_NTOA(ip) AS ip'))
             ->orderBy('hostname')->get();
-        $portQuery = DB::table('ports')->select('device_id', 'port_id', 'ifName', 'ifAlias', 'ifType', 'ifSpeed', 'ifAdminStatus', 'ifOperStatus', 'ifInOctets_rate', 'ifOutOctets_rate');
+        $portQuery = DB::table('ports')->select('device_id', 'port_id', 'ifName', 'ifAlias', 'ifType', 'ifSpeed', 'ifAdminStatus', 'ifOperStatus', 'ifInOctets_rate', 'ifOutOctets_rate', 'ifInErrors_rate', 'ifOutErrors_rate');
         $ports = $ids === null ? $portQuery->get() : ($ids ? $portQuery->whereIn('port_id', $ids)->get() : collect());
         // Accept either stack orientation; deduplicate member IDs per trunk. (unchanged since V0.8C)
         $members = collect();
@@ -80,7 +80,7 @@ class Page extends PageHook
                 })
                 ->where(fn ($q) => $q->where('t.ifType', 'ieee8023adLag')->orWhere('t.ifName', 'REGEXP', self::LAG))->whereRaw("COALESCE(p.ifType, '') <> 'ieee8023adLag'")->whereRaw("COALESCE(p.ifName, '') NOT REGEXP ?", [self::LAG])
                 ->when($ids !== null, fn ($q) => $q->whereIn('t.port_id', $ids))
-                ->select('t.port_id as trunk_id', 'p.port_id', 'p.ifName', 'p.ifSpeed', 'p.ifAdminStatus', 'p.ifOperStatus')
+                ->select('t.port_id as trunk_id', 'p.port_id', 'p.ifName', 'p.ifSpeed', 'p.ifAdminStatus', 'p.ifOperStatus', 'p.ifInErrors_rate', 'p.ifOutErrors_rate')
                 ->distinct()->get();
             $members = $members->concat($rows);
         }
