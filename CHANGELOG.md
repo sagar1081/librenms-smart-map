@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.0.2 - 2026-12-28
+
+- Link hover card now says why a link is Warning/Critical when interface errors are the cause (for example `Critical due to interface errors: switch-a XGigabitEthernet0/0/1 in 1321/s`) and shows the errors per port.
+
 ## 1.0.1 - 2026-12-27
 
 - Optical tab: a link port that is not a LAG now shows its own RX/TX optical levels (previously only LAG member ports were listed).
