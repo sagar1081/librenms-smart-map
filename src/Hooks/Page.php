@@ -102,7 +102,9 @@ class Page extends PageHook
             ->whereIn('a.state', [1, 2, 3, 4, 5])->where('r.disabled', 0)
             ->orderByDesc('a.timestamp')->limit(1000)
             ->get(['a.id', 'a.device_id', 'a.state', 'a.timestamp', 'r.name', 'r.severity']);
-        $data = ['smartView' => $view, 'smartScope' => $scope, 'smartAlerts' => $alerts, 'optics' => $optics, 'devices' => $devices, 'ports' => $ports, 'members' => $members];
+        // revision of plugin code + saved maps: open pages reload themselves when it changes
+        $rev = substr(sha1(\LibrenmsSmartMap\SmartMapProvider::VERSION . '|' . json_encode($settings)), 0, 16);
+        $data = ['smartRev' => $rev, 'smartView' => $view, 'smartScope' => $scope, 'smartAlerts' => $alerts, 'optics' => $optics, 'devices' => $devices, 'ports' => $ports, 'members' => $members];
         if ($view === 'live') {
             return $data;
         }

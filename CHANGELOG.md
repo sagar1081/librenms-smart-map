@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.0.4 - 2026-12-29
+
+- Open map pages (NOC wallboards) reload themselves within about 30 seconds when the plugin is updated or a map is saved - no manual hard refresh needed. Pages in edit mode or with unsaved changes are never reloaded.
+
+## 1.0.3 - 2026-12-29
+
+- Tag published by mistake without changes (same code as 1.0.2).
+
 ## 1.0.2 - 2026-12-28
 
 - Link hover card now says why a link is Warning/Critical when interface errors are the cause (for example `Critical due to interface errors: switch-a XGigabitEthernet0/0/1 in 1321/s`) and shows the errors per port.
