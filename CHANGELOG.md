@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.0.5 - 2026-12-29
+
+- Link hover card always explains a Critical / Warning / Degraded link: optical level outside the SFP limits (with a hint: too strong = attenuator / shorter-reach SFP, too weak = check fiber), interface errors, utilization, or LAG members down.
+
 ## 1.0.4 - 2026-12-29
 
 - Open map pages (NOC wallboards) reload themselves within about 30 seconds when the plugin is updated or a map is saved - no manual hard refresh needed. Pages in edit mode or with unsaved changes are never reloaded.
