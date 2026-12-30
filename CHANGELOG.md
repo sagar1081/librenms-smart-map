@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.0.6 - 2026-12-30
+
+- Wallboard alarm: a link or device that newly goes Down or Critical shows a red banner (click to zoom to it) and beeps every 8 s until Acknowledge. Sound on/off button next to Edit mode.
+- Down since / flaps: from the LibreNMS event log (port ifOperStatus changes, last 30 days). The hover card shows "Down since 14:32 (25 min)" and "Flapped 6x in 24 h"; the faults panel shows the same.
+
 ## 1.0.5 - 2026-12-29
 
 - Link hover card always explains a Critical / Warning / Degraded link: optical level outside the SFP limits (with a hint: too strong = attenuator / shorter-reach SFP, too weak = check fiber), interface errors, utilization, or LAG members down.

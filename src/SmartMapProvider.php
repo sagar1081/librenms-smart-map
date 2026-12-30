@@ -17,7 +17,7 @@ use LibreNMS\Interfaces\Plugins\PluginManagerInterface;
 class SmartMapProvider extends ServiceProvider
 {
     public const NAME = 'SmartMap';
-    public const VERSION = '1.0.5';
+    public const VERSION = '1.0.6';
 
     public function boot(PluginManagerInterface $pluginManager): void
     {

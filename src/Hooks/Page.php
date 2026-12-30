@@ -104,7 +104,28 @@ class Page extends PageHook
             ->get(['a.id', 'a.device_id', 'a.state', 'a.timestamp', 'r.name', 'r.severity']);
         // revision of plugin code + saved maps: open pages reload themselves when it changes
         $rev = substr(sha1(\LibrenmsSmartMap\SmartMapProvider::VERSION . '|' . json_encode($settings)), 0, 16);
-        $data = ['smartRev' => $rev, 'smartView' => $view, 'smartScope' => $scope, 'smartAlerts' => $alerts, 'optics' => $optics, 'devices' => $devices, 'ports' => $ports, 'members' => $members];
+        // port up/down history from the event log (last 30 days) for "down since" and flap counts on map links
+        $evIds = $ids ?? MapCatalog::linkedPorts($settings, array_column($settings['smart_maps_v1']['maps'] ?? [], 'id'));
+        $events = [];
+        if ($evIds) {
+            $day = time() - 86400;
+            foreach (array_chunk(array_values(array_unique(array_map('intval', $evIds))), 1000) as $chunk) {
+                $rows = DB::table('eventlog')->where('type', 'interface')->whereIn('reference', array_map('strval', $chunk))
+                    ->where('datetime', '>=', now()->subDays(30))->where('message', 'like', 'ifOperStatus%')
+                    ->orderBy('event_id')->get(['reference', 'datetime', 'message']);
+                foreach ($rows as $r) {
+                    $id = (int) $r->reference; $ts = strtotime((string) $r->datetime);
+                    if (! $ts) { continue; }
+                    if (preg_match("/->\\s*'?(down|lowerLayerDown)/i", $r->message)) {
+                        $events[$id]['d'] = $ts;
+                        if ($ts >= $day) { $events[$id]['f'] = ($events[$id]['f'] ?? 0) + 1; }
+                    } elseif (preg_match("/->\\s*'?up/i", $r->message)) {
+                        $events[$id]['u'] = $ts;
+                    }
+                }
+            }
+        }
+        $data = ['smartEvents' => $events, 'smartRev' => $rev, 'smartView' => $view, 'smartScope' => $scope, 'smartAlerts' => $alerts, 'optics' => $optics, 'devices' => $devices, 'ports' => $ports, 'members' => $members];
         if ($view === 'live') {
             return $data;
         }
