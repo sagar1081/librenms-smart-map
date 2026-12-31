@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.0.7 - 2026-12-31
+
+- STP on map links: an STP-blocked port (backup path of a ring) draws its link dashed light-blue with an `STP: ... blocking` line in the hover card. A port that was blocking and is now forwarding marks the link Warning ("ring failover - backup path in use") in the hover card and faults panel. New collector `lnms smart-map:collect-stp` (BRIDGE-MIB dot1dStpPortState, read-only SNMP) runs from the LibreNMS scheduler every 5 minutes.
+- Interface error thresholds raised: Warning from 1 error/s, Critical from 100 errors/s (was any error / 10 per s).
+
 ## 1.0.6 - 2026-12-30
 
 - Wallboard alarm: a link or device that newly goes Down or Critical shows a red banner (click to zoom to it) and beeps every 8 s until Acknowledge. Sound on/off button next to Edit mode.

@@ -125,7 +125,8 @@ class Page extends PageHook
                 }
             }
         }
-        $data = ['smartEvents' => $events, 'smartRev' => $rev, 'smartView' => $view, 'smartScope' => $scope, 'smartAlerts' => $alerts, 'optics' => $optics, 'devices' => $devices, 'ports' => $ports, 'members' => $members];
+        $stp = \LibrenmsSmartMap\Support\StpState::forPorts($evIds ?: []);
+        $data = ['smartStp' => $stp, 'smartEvents' => $events, 'smartRev' => $rev, 'smartView' => $view, 'smartScope' => $scope, 'smartAlerts' => $alerts, 'optics' => $optics, 'devices' => $devices, 'ports' => $ports, 'members' => $members];
         if ($view === 'live') {
             return $data;
         }
